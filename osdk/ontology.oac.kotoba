@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2220
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiinjectionmolding.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2220")
+  (:iri-base "https://itonami.cloud/ns/itonami-injection-molding#")
+
+  (class :itonami-injection-molding/MoldingRunBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/batchCode :itonami-injection-molding/productClass :itonami-injection-molding/intakeTimestamp :itonami-injection-molding/plasticResinGrade :itonami-injection-molding/targetOutputCount :itonami-injection-molding/actualOutputCount])
+    (:invariant "A MoldingRunBatch must transition through all ProductionPhase records in order; no phase may be skipped or revisited without explicit govern")
+    (:meaning "governor"))
+
+  (class :itonami-injection-molding/MaterialSpecEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/evidenceId :itonami-injection-molding/specDocumentRef :itonami-injection-molding/verificationTimestamp :itonami-injection-molding/isVerified :itonami-injection-molding/resinDensityDeviation :itonami-injection-molding/meltFlowIndex])
+    (:invariant "No MoldingRunBatch may proceed to production until all associated MaterialSpecEvidence records have isVerified set to true.")
+    (:meaning "invariant"))
+
+  (class :itonami-injection-molding/DefectScreeningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/screeningId :itonami-injection-molding/defectType :itonami-injection-molding/defectSeverity :itonami-injection-molding/screeningTimestamp :itonami-injection-molding/isPartRejected :itonami-injection-molding/screeningStationId])
+    (:invariant "Every ClampForceVerification must have isForceWithinTolerance equal to true before the batch can advance past the clamp-force phase.")
+    (:meaning "invariant"))
+
+  (class :itonami-injection-molding/ClampForceVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/verificationMissionId :itonami-injection-molding/clampForceSetpoint :itonami-injection-molding/clampForceMeasured :itonami-injection-molding/verificationTimestamp :itonami-injection-molding/isForceWithinTolerance :itonami-injection-molding/robotArmId])
+    (:invariant "A MaterialCertificate may only be issued when the parent MoldingRunBatch has isBatchComplete true, all DefectScreeningRecords are resolved,")
+    (:meaning "invariant"))
+
+  (class :itonami-injection-molding/MaterialCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/certificateId :itonami-injection-molding/issuanceTimestamp :itonami-injection-molding/complianceStatus :itonami-injection-molding/totalDefectCount :itonami-injection-molding/isFullyCompliant :itonami-injection-molding/certificateExpiryDate])
+    (:invariant "ProductionPhase records linked to a single MoldingRunBatch must have strictly increasing phaseOrder values with no duplicates.")
+    (:meaning "invariant"))
+
+  (class :itonami-injection-molding/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-injection-molding/DomainGovernedArtifact])
+    (:primary-key :itonami-injection-molding/entityId)
+    (:required [:itonami-injection-molding/entityId :itonami-injection-molding/phaseName :itonami-injection-molding/phaseOrder :itonami-injection-molding/phaseStartTimestamp :itonami-injection-molding/phaseEndTimestamp :itonami-injection-molding/isPhaseActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A named phase in the molding-run lifecycle governed by the moldworks phase state machine."))
+
+  (relation :itonami-injection-molding/batchContainsEvidence
+    (:from :itonami-injection-molding/MoldingRunBatch)
+    (:to :itonami-injection-molding/MaterialSpecEvidence)
+    (:foreign-key :itonami-injection-molding/entityId))
+
+  (relation :itonami-injection-molding/batchHasScreening
+    (:from :itonami-injection-molding/MoldingRunBatch)
+    (:to :itonami-injection-molding/DefectScreeningRecord)
+    (:foreign-key :itonami-injection-molding/entityId))
+
+  (relation :itonami-injection-molding/batchRequiresClampForce
+    (:from :itonami-injection-molding/MoldingRunBatch)
+    (:to :itonami-injection-molding/ClampForceVerification)
+    (:foreign-key :itonami-injection-molding/entityId))
+
+  (relation :itonami-injection-molding/batchYieldsCertificate
+    (:from :itonami-injection-molding/MoldingRunBatch)
+    (:to :itonami-injection-molding/MaterialCertificate)
+    (:foreign-key :itonami-injection-molding/entityId))
+
+  (relation :itonami-injection-molding/batchGoesThroughPhase
+    (:from :itonami-injection-molding/MoldingRunBatch)
+    (:to :itonami-injection-molding/ProductionPhase)
+    (:foreign-key :itonami-injection-molding/entityId))
+
+  (action :itonami-injection-molding/register-molding-run-batch
+    (:target :itonami-injection-molding/MoldingRunBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new molding run batch record at intake with product class, resin grade, and target output."))
+
+  (action :itonami-injection-molding/verify-material-spec-evidence
+    (:target :itonami-injection-molding/MaterialSpecEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a material-spec evidence checklist item as verified or failed based on resin lot testing results."))
+
+  (action :itonami-injection-molding/record-end-of-line-defect
+    (:target :itonami-injection-molding/DefectScreeningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a short-shot, flash, or warpage defect detected during end-of-line quality screening."))
+
+  (action :itonami-injection-molding/execute-clamp-force-verification
+    (:target :itonami-injection-molding/ClampForceVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a robot clamp-force verification mission and records measured vs. setpoint force."))
+
+  (action :itonami-injection-molding/issue-material-certificate
+    (:target :itonami-injection-molding/MaterialCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues a Material Certificate of Compliance for a completed molding run batch."))
+
+  (action :itonami-injection-molding/advance-production-phase
+    (:target :itonami-injection-molding/ProductionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the molding run batch to the next production phase in the lifecycle."))
+
+)
