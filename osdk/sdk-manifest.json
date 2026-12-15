@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-222-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2220",
+  "ontologySha256": "501b6757da38d82b6815e2544cda65391e298dab58ede04a1ca4b36ab2ca90e1",
+  "ontologyMetadataSha256": "eb5a5e5e15c4d0ddf25edfa4a6b328e393966634a0695d60324ba3a1e433f179",
+  "sdkTreeSha256": "5c69a38cf2d81599e7ec92a39791698f9a8ff890ecf5438a38c987dc6c4c77d6",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "224fbff6ae52bd974f157ae9e86dc922641b5521d214755f4a4720377106d594"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "118e4dbbb1446da50154f7901dd58076d6bd5f2d0b1a72e3b3766bc7e8705025"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "449e3f81adf7991a072b3f5c3bef6b7699c287f11870035e1896f789936d2b8c"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "e8714796abb9645dc4b4a0da5b43d6df6fb8cdef5b12f0efc5c2bccc0a304725"
+    },
+    {
+      "path": "sdk/ontology/actions/executeClampForceVerification.ts",
+      "sha256": "4e8325019e7aec8eca3adc84ec07d631d13939e54b26e5ac7c61ff455fe8e623"
+    },
+    {
+      "path": "sdk/ontology/actions/issueMaterialCertificate.ts",
+      "sha256": "041da8059dadd9e32c76cfb191e667d014bf0ebe43ac12f4201a95a9c525c25e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEndOfLineDefect.ts",
+      "sha256": "bd4299d48e6f6b44888ae9d910fdc695499b5403553341f2029daab18d349839"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMoldingRunBatch.ts",
+      "sha256": "f97b3777002a9e9d7211fc8052069992f384254109179496cd21fdedc46836f0"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyMaterialSpecEvidence.ts",
+      "sha256": "03a7208b060d4aec8748eee957ff0a7ebd0bb2db225dcf2dd8ea448ac2964165"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c52cbd78bcad79fa9c1fa15e3ca790321c853277c904bf6668c41d96b701e40b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4881d557bb799fbc2654334bf837a9488d135d62210362f26d9de1a9a58b751f"
+    },
+    {
+      "path": "sdk/ontology/objects/ClampForceVerification.ts",
+      "sha256": "2dd45677599969c198828801c817268417d8ebf54eedfaf72c28560617531e1c"
+    },
+    {
+      "path": "sdk/ontology/objects/DefectScreeningRecord.ts",
+      "sha256": "f872fb0aa4b611929286439562d406d9c86cd2df71bdca041f3bc439516d949e"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialCertificate.ts",
+      "sha256": "78100c16c5ccd55c66f0ff6520a4f3bb60fe4c995ab81dffa6d266a76e8d004e"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialSpecEvidence.ts",
+      "sha256": "7e8b80586a4def8aead0344b5d195ad51e585bcee54bd9d42c9134477f64418d"
+    },
+    {
+      "path": "sdk/ontology/objects/MoldingRunBatch.ts",
+      "sha256": "4eb7a58f72afa008a9c48f07611fc40746cbaaadb311c83ff70e9d06d1de0274"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "d759d4c2765b5550372929bc10150b3813c6944c1866f0a32662341cb5976be1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
