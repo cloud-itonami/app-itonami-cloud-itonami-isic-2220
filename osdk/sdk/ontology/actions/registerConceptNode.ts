@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueMaterialCertificate {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    certificateExpiryDate: {
-      displayName: 'CertificateExpiryDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    certificateId: {
-      displayName: 'CertificateId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,12 +47,6 @@ export namespace issueMaterialCertificate {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,23 +59,35 @@ export namespace issueMaterialCertificate {
       nullable: false;
       type: 'string';
     };
-    isFullyCompliant: {
-      displayName: 'IsFullyCompliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    issuanceTimestamp: {
-      displayName: 'IssuanceTimestamp';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
-    totalDefectCount: {
-      displayName: 'TotalDefectCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace issueMaterialCertificate {
   };
 
   /**
-   * Finalizes and issues a Material Certificate of Compliance for a completed molding run batch.
+   * Deterministically register a ISIC-2220 concept node from the official codebook.
    */
   export interface Params {
-    readonly certificateExpiryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly certificateId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFullyCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly issuanceTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalDefectCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace issueMaterialCertificate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes and issues a Material Certificate of Compliance for a completed molding run batch.
+     * Deterministically register a ISIC-2220 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueMaterialCertificate.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueMaterialCertificate.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Finalizes and issues a Material Certificate of Compliance for a completed molding run batch.
+ * Deterministically register a ISIC-2220 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [certificateExpiryDate]
- * @param {ActionParam.PrimitiveType<"string">} certificateId
- * @param {ActionParam.PrimitiveType<"string">} complianceStatus
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFullyCompliant]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuanceTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} [totalDefectCount]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueMaterialCertificate extends ActionDefinition<issueMaterialCertificate.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueMaterialCertificate';
-    description: 'Finalizes and issues a Material Certificate of Compliance for a completed molding run batch.';
-    displayName: 'Issue Material Certificate of Compliance';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-2220 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MaterialCertificate: {
+      Isic2220ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueMaterialCertificate.ParamsDefinition;
-    rid: 'ri.action.issue-material-certificate';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-material-certificate';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: issueMaterialCertificate.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'issueMaterialCertificate';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'issue-material-certificate';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueMaterialCertificate: issueMaterialCertificate = {
-  apiName: 'issueMaterialCertificate',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'issue-material-certificate',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
