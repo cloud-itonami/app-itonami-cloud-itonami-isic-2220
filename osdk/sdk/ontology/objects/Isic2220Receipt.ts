@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MoldingRunBatch } from './MoldingRunBatch.js';
+import type { Isic2220SchemeEntry } from './Isic2220SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialSpecEvidence {
+export namespace Isic2220Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'evidenceId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'meltFlowIndex'
-    | 'resinDensityDeviation'
-    | 'specDocumentRef'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationTimestamp';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<MoldingRunBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2220SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,18 +58,6 @@ export namespace MaterialSpecEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceId'
-     */
-    readonly evidenceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,27 +70,39 @@ export namespace MaterialSpecEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeltFlowIndex'
+     *   display name: 'ReceiptId'
      */
-    readonly meltFlowIndex: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResinDensityDeviation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resinDensityDeviation: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecDocumentRef'
+     *   display name: 'RootCid'
      */
-    readonly specDocumentRef: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace MaterialSpecEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationTimestamp'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationTimestamp: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialSpecEvidence, MaterialSpecEvidence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2220Receipt, Isic2220Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialSpecEvidence.Props = keyof MaterialSpecEvidence.Props,
-  > = $Osdk.Instance<MaterialSpecEvidence, OPTIONS, K>;
+    K extends keyof Isic2220Receipt.Props = keyof Isic2220Receipt.Props,
+  > = $Osdk.Instance<Isic2220Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialSpecEvidence.Props = keyof MaterialSpecEvidence.Props,
+    K extends keyof Isic2220Receipt.Props = keyof Isic2220Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialSpecEvidence extends $ObjectTypeDefinition {
+export interface Isic2220Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialSpecEvidence';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2220Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialSpecEvidence.ObjectSet;
-    props: MaterialSpecEvidence.Props;
-    linksType: MaterialSpecEvidence.Links;
-    strictProps: MaterialSpecEvidence.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MaterialSpecEvidence';
-    description: 'Per-product-class material-spec evidence checklist item verifying resin conformance before production.';
-    displayName: 'Material Specification Evidence';
+    objectSet: Isic2220Receipt.ObjectSet;
+    props: Isic2220Receipt.Props;
+    linksType: Isic2220Receipt.Links;
+    strictProps: Isic2220Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2220Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2220.';
+    displayName: 'ISIC-2220 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface MaterialSpecEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<MoldingRunBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2220SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,18 +193,6 @@ export interface MaterialSpecEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceId'
-       */
-      evidenceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,27 +205,39 @@ export interface MaterialSpecEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltFlowIndex'
+       *   display name: 'ReceiptId'
        */
-      meltFlowIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResinDensityDeviation'
+       *   display name: 'RepositoryAnchorId'
        */
-      resinDensityDeviation: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecDocumentRef'
+       *   display name: 'RootCid'
        */
-      specDocumentRef: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface MaterialSpecEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationTimestamp'
+       *   display name: 'VerifiedAt'
        */
-      verificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialSpecEvidence';
+    rid: 'ri.Isic2220Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialSpecEvidence = {
+export const Isic2220Receipt = {
   type: 'object',
-  apiName: 'MaterialSpecEvidence',
+  apiName: 'Isic2220Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialSpecEvidence',
+    rid: 'ri.Isic2220Receipt',
   },
-} satisfies MaterialSpecEvidence & { internalDoNotUseMetadata: { rid: string } } as MaterialSpecEvidence;
+} satisfies Isic2220Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2220Receipt;

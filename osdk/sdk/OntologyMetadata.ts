@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/itonami-injection-molding-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-2220-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-222-v1';
 /**

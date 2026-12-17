@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-2220" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-222-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.itonamiinjectionmolding" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic2220" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic2220" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ITonami Injection Molding Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 2220 plastics-product manufacturing covering molding-run-batch intake, material-spec evidence verification, end-of-line defect screening, robot clamp-force verification, and Ma" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/itonami-injection-molding-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-2220 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-2220: cloud-itonami-isic-2220" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic2220ToRepositoryAnchor",
+    "fromObject": "Isic2220SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic2220ToCanonicalParent",
+    "fromObject": "Isic2220SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-2220-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MoldingRunBatch": "entityId",
-  "MaterialSpecEvidence": "entityId",
-  "DefectScreeningRecord": "entityId",
-  "ClampForceVerification": "entityId",
-  "MaterialCertificate": "entityId",
-  "ProductionPhase": "entityId"
+  "Isic2220SchemeEntry": "schemeEntryId",
+  "Isic2220ConceptNode": "conceptNodeId",
+  "Isic2220CrosswalkEdge": "crosswalkEdgeId",
+  "Isic2220Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-molding-run-batch": {
-    "objectType": "MoldingRunBatch",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic2220SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-material-spec-evidence": {
-    "objectType": "MaterialSpecEvidence",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic2220ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-end-of-line-defect": {
-    "objectType": "DefectScreeningRecord",
-    "primaryKey": "entityId"
-  },
-  "execute-clamp-force-verification": {
-    "objectType": "ClampForceVerification",
-    "primaryKey": "entityId"
-  },
-  "issue-material-certificate": {
-    "objectType": "MaterialCertificate",
-    "primaryKey": "entityId"
-  },
-  "advance-production-phase": {
-    "objectType": "ProductionPhase",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic2220CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
